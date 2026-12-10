@@ -1,0 +1,38 @@
+name: Publish meeting waiting room preview
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: meeting-waiting-room-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Extract verified static export
+        run: |
+          archive="$RUNNER_TEMP/meeting-waiting-room-static.zip"
+          cat meeting-waiting-room-static.zip.part-* > "$archive"
+          printf '%s  %s\n' 'bc9ac40edde3caaccf21eb511e64184b957afbea0832cea03710b94a7bec2ae4' "$archive" | sha256sum -c -
+          unzip -q "$archive" -d public
+          test -s public/index.html
+          test "$(find public -type f | wc -l)" -eq 109
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - id: deployment
+        uses: actions/deploy-pages@v4
