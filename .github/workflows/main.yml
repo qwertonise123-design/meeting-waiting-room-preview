@@ -26,7 +26,7 @@ jobs:
         run: |
           archive="$RUNNER_TEMP/meeting-waiting-room-static.zip"
           cat meeting-waiting-room-static.zip.part-* > "$archive"
-          printf '%s  %s\n' '2635c2d01706ea44d5449cdca09b27d15ae31d49881688851c77d75f0f4deeaa' "$archive" | sha256sum -c -
+          printf '%s  %s\n' 'c765c7aeb5953278e5c7d41f7c140b899d0ff6e31c6a0db521f344dcb25c97c2' "$archive" | sha256sum -c -
           unzip -q "$archive" -d public
           test -s public/index.html
           test "$(find public -type f | wc -l)" -eq 111
