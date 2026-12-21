@@ -26,10 +26,10 @@ jobs:
         run: |
           archive="$RUNNER_TEMP/meeting-waiting-room-static.zip"
           cat meeting-waiting-room-static.zip.part-* > "$archive"
-          printf '%s  %s\n' '76d17865faef13e85e3cf5b97c00d9d7514437505cc867636eedd3f114b8454c' "$archive" | sha256sum -c -
+          printf '%s  %s\n' 'cba5531682bd02b10eeb37eae0c9f13a63057a023f64380b861cd59a5fe29563' "$archive" | sha256sum -c -
           unzip -q "$archive" -d public
           test -s public/index.html
-          test "$(find public -type f | wc -l)" -eq 111
+          test "$(find public -type f | wc -l)" -eq 112
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
